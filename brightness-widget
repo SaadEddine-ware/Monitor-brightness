@@ -1,0 +1,3 @@
+#!/bin/bash
+# Launch brightness widget
+python3 "$(dirname "$0")/brightness-widget.py" &

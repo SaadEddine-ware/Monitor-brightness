@@ -2,7 +2,34 @@
 
 Software brightness control for monitors with broken buttons.
 
-## Install
+- **Linux**: uses `xrandr --brightness` (original scripts)
+- **Windows**: uses the Windows gamma ramp API via `xbrt_win.py` + `brightness_gui.py`
+
+## Windows Install
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install_windows.ps1
+```
+
+This copies the app to `%LOCALAPPDATA%\Programs\MonitorBrightness`, creates a
+**Desktop / Start Menu shortcut** for the GUI, and adds the `xbrt` command to
+your PATH so it works from any terminal.
+
+Then:
+
+```powershell
+xbrt status          # list monitors + brightness
+xbrt set 70          # set all monitors to 70%
+xbrt up              # brightness +10%
+xbrt down            # brightness -10%
+xbrt night warm      # night mode (warm colors)
+xbrt day             # back to normal
+xbrt profile save gaming
+```
+
+Or just double-click **Monitor Brightness** and use the sliders.
+
+## Install (Linux)
 
 ```bash
 ./install.sh

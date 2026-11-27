@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">Monitor Brightness Controller</title>
+  <desc id="desc">Dark technical banner showing a display, a gamma ramp adjustment, and per-monitor brightness control on Linux and Windows.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b0e"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00ffcc"/>
+      <stop offset="100%" stop-color="#febc2e"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00ffcc" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00ffcc" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00ffcc" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1b242c" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .sweep { animation: sweep 7s linear infinite; }
+      .flow { stroke-dasharray: 8 10; animation: dash 1.4s linear infinite; }
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      .bar { animation: fill 3.2s ease-in-out infinite; }
+      @keyframes sweep { from { transform: translateX(-220px); } to { transform: translateX(1220px); } }
+      @keyframes dash { to { stroke-dashoffset: -36; } }
+      @keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @keyframes fill { 0%, 100% { width: 150px; } 50% { width: 240px; } }
+      @media (prefers-reduced-motion: reduce) { .sweep,.flow,.pulse,.bar { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="1200" height="320" fill="url(#bg)"/>
+  <rect width="1200" height="320" fill="url(#grid)" opacity="0.55"/>
+  <g class="sweep"><rect x="0" y="0" width="180" height="320" fill="url(#sweep)"/></g>
+  <rect x="1" y="1" width="1198" height="318" rx="18" fill="none" stroke="#2a343d" stroke-width="2"/>
+  <g transform="translate(46 52)">
+    <rect width="92" height="92" rx="18" fill="#0f171c" stroke="url(#edge)" stroke-width="2"/>
+    <path d="M14 22 H78 V58 H14 Z" fill="none" stroke="#00ffcc" stroke-width="3"/>
+    <path d="M36 66 H56" stroke="#00ffcc" stroke-width="3"/>
+    <path d="M28 74 H64" stroke="#febc2e" stroke-width="3"/>
+  </g>
+  <text x="162" y="91" font-size="50" font-weight="700" fill="#e6edf3">XBRT</text>
+  <text x="332" y="91" font-size="18" font-weight="700" fill="#00ffcc">MONITOR BRIGHTNESS</text>
+  <text x="164" y="126" font-size="16" fill="#8b949e">Software brightness control for monitors with broken buttons.</text>
+  <g transform="translate(58 188)">
+    <rect width="206" height="62" rx="12" fill="#0f171c" stroke="#2a343d"/>
+    <text x="16" y="26" font-size="12" fill="#8b949e">PLATFORM</text>
+    <text x="16" y="48" font-size="16" fill="#e6edf3">Linux / Windows</text>
+  </g>
+  <path d="M264 219 H344" stroke="#00ffcc" stroke-width="2" fill="none" class="flow"/><path d="M334 214 L344 219 L334 224 Z" fill="#00ffcc"/>
+  <g transform="translate(344 188)">
+    <rect width="206" height="62" rx="12" fill="#0f171c" stroke="#00ffcc"/>
+    <text x="16" y="26" font-size="12" fill="#00ffcc">BACKEND</text>
+    <text x="16" y="48" font-size="16" fill="#e6edf3">xrandr / gamma ramp</text>
+  </g>
+  <path d="M550 219 H630" stroke="#00ffcc" stroke-width="2" fill="none" class="flow"/><path d="M620 214 L630 219 L620 224 Z" fill="#00ffcc"/>
+  <g transform="translate(630 188)">
+    <rect width="186" height="62" rx="12" fill="#0f171c" stroke="#febc2e"/>
+    <text x="16" y="26" font-size="12" fill="#febc2e">CONTROL</text>
+    <text x="16" y="48" font-size="16" fill="#e6edf3">CLI / GUI / hotkeys</text>
+  </g>
+  <path d="M816 219 H896" stroke="#00ffcc" stroke-width="2" fill="none" class="flow"/><path d="M886 214 L896 219 L886 224 Z" fill="#00ffcc"/>
+  <g transform="translate(896 188)">
+    <rect width="246" height="62" rx="12" fill="#0f171c" stroke="#ff2e88"/>
+    <text x="16" y="26" font-size="12" fill="#ff2e88">RESULT</text>
+    <text x="16" y="48" font-size="16" fill="#e6edf3">0.1 - 2.0 per monitor</text>
+  </g>
+  <circle cx="1100" cy="74" r="5" fill="#28c840" class="pulse"/>
+  <text x="1114" y="79" font-size="13" fill="#28c840">software-only</text>
+  <text x="58" y="286" font-size="13" fill="#8b949e">xbrt set 70  |  xbrt night warm  |  xbrt profile save gaming</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">xbrt terminal demo</title>
+  <desc id="desc">Terminal-style demo that lists monitors, sets brightness to 70 percent, and enables warm night mode.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b0e"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .line { animation: appear 0.25s ease-out both; }
+      .l1 { animation-delay: 0.1s; } .l2 { animation-delay: 0.7s; } .l3 { animation-delay: 1.3s; }
+      .l4 { animation-delay: 2.5s; } .l5 { animation-delay: 3.0s; } .l6 { animation-delay: 3.5s; }
+      .cursor { animation: blink 1s steps(1) infinite; }
+      @keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .line,.cursor { animation: none !important; opacity: 1; } }
+    </style>
+  </defs>
+  <rect width="1000" height="380" fill="url(#bg)"/>
+  <rect x="24" y="20" width="952" height="340" rx="14" fill="#0b1014" stroke="#2a343d" stroke-width="2"/>
+  <path d="M24 62 H976" stroke="#2a343d" stroke-width="1"/>
+  <circle cx="52" cy="41" r="6" fill="#ff5f57"/><circle cx="74" cy="41" r="6" fill="#febc2e"/><circle cx="96" cy="41" r="6" fill="#28c840"/>
+  <text x="124" y="47" font-size="14" fill="#8b949e">xbrt - terminal</text>
+  <text class="line l1" x="56" y="98" font-size="17" fill="#e6edf3">$ xbrt status</text>
+  <text class="line l2" x="56" y="136" font-size="16" fill="#8b949e">HDMI-1  100%   |   DP-1  100%</text>
+  <text class="line l3" x="56" y="174" font-size="17" fill="#e6edf3">$ xbrt set 70</text>
+  <text class="line l4" x="56" y="212" font-size="16" fill="#00ffcc">HDMI-1  70%    |   DP-1  70%</text>
+  <text class="line l5" x="56" y="264" font-size="17" fill="#e6edf3">$ xbrt night warm</text>
+  <text class="line l6" x="56" y="302" font-size="16" fill="#febc2e">gamma ramp: r 1.25  g 0.95  b 0.45</text>
+  <text x="56" y="340" font-size="13" fill="#8b949e">profile saved to ~/.config/xbrt/config.json or %APPDATA%\xbrt</text>
+  <rect class="cursor" x="174" y="322" width="9" height="17" fill="#00ffcc"/>
+</svg>
